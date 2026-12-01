@@ -12,6 +12,57 @@
 </head>
 
 <body>
+    <!-- Main App Container -->
+    <div class="main-container">
+        <!-- Header Section -->
+        <header>
+            <h1>My Tasks</h1>
+            <p class="msg">Organize your day, one task at a time.</p>
+        </header>
+
+        <!-- Main Todo Content -->
+        <main>
+            <!-- Task Input & Add Button -->
+            <div class="input-container">
+                <div class="input-box">
+                    <input type="text" placeholder="Add a new task...">
+                </div>
+                <div class="add-btn">
+                    <button>Add</button>
+                </div>
+            </div>
+
+            <!-- Task Counters & Filter Buttons -->
+            <div class="tasks-controls">
+                <div class="task-stats">
+                    <span class="total-tasks"><strong>0</strong> tasks</span>
+                    <span class="completed-tasks"><strong>0</strong> completed</span>
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Task List -->
+            <div class="tasks-container">
+                <ul class="task-list">
+
+                </ul>
+            </div>
+
+            <!-- Clear Completed Tasks Button -->
+            <button type="button" id="clear-btn">
+                Clear Completed Tasks
+            </button>
+        </main>
+
+        <!-- Footer Section -->
+        <footer>
+            <p class="end-msg">Crafted with ❤️ for daily productivity</p>
+        </footer>
+    </div>
 
     <script src="script.js"></script>
 </body>
