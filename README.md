@@ -1,4 +1,4 @@
-# ✅ Todo-web-app
+# 📋 Todo-web-app
 
 A responsive To-Do Web App built with HTML5, CSS3, and vanilla JavaScript. Designed with a modern glassmorphism UI, it helps you organize daily tasks with automatic `localStorage` saving, live task counters, and quick filtering.
 
