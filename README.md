@@ -1,2 +1,23 @@
-# Todo-web-app
-A modern, responsive To-Do Web App built with HTML5, CSS3, and vanilla JavaScript. Features localStorage persistence, live task counters, All/Pending/Completed filters, and one-click cleanup for completed tasks.
+# ✅ Todo-web-app
+
+A responsive To-Do Web App built with HTML5, CSS3, and vanilla JavaScript. Designed with a modern glassmorphism UI, it helps you organize daily tasks with automatic `localStorage` saving, live task counters, and quick filtering.
+
+<img src="./screenshot.png" alt="Todo-web-app Screenshot" width="400px" />
+
+## ✨ Features
+
+- **Add Tasks Easily:** Add new tasks by clicking the **+ Add** button or pressing `Enter`.
+- **Local Storage Persistence:** Automatically saves tasks and completion states in `localStorage` so nothing is lost on page refresh.
+- **Check & Delete Tasks:** Mark tasks complete using the left checkbox (with strike-through styling) and delete tasks using the right `X` button.
+- **Filter Views:** Filter tasks smoothly across **All**, **Pending**, and **Completed**.
+- **Live Counters:** View total tasks and completed tasks updated in real time at the top.
+- **Clear Completed Tasks:** Remove all finished tasks at once with a single click.
+- **Responsive Interface:** Works smoothly across desktop, tablet, and mobile viewports.
+
+## 🛠️ Technologies Used
+
+- **HTML5:** Semantic markup and layout structure
+- **CSS3:** Glassmorphism styling, Flexbox, and responsive media queries
+- **Vanilla JavaScript (ES6+):** DOM manipulation, filter logic, and `localStorage` handling
+- **Google Fonts:** Plus Jakarta Sans typography
+- **Font Awesome:** Icons for actions and task states
