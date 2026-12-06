@@ -32,10 +32,10 @@
             <!-- Task Input & Add Button -->
             <div class="input-container">
                 <div class="input-box">
-                    <input type="text" placeholder="Add a new task...">
+                    <input id="input" type="text" placeholder="Add a new task...">
                 </div>
                 <div class="add-btn">
-                    <button>Add</button>
+                    <button id="add-btn">Add</button>
                 </div>
             </div>
 
@@ -54,11 +54,10 @@
 
             <!-- Dynamic Task List & Empty State -->
             <div class="tasks-container">
-                <ul class="task-list">
+                <ul>
 
                 </ul>
                 <div class="empty-state" id="emptyState">
-                    
                     <p id="emptyMessage">No tasks yet. Add your first task!</p>
                 </div>
             </div>
