@@ -5,7 +5,6 @@ const noOfTask = document.querySelector(".total-tasks strong");
 const noOfComTask = document.querySelector(".completed-tasks strong");
 const emptyMsg = document.querySelector(".empty-state");
 
-
 addBtn.addEventListener("click", () => {
   addTask();
 });
@@ -22,8 +21,29 @@ function addTask() {
     return;
   }
   const newTask = document.createElement("li");
+  newTask.className = "task";
   newTask.textContent = inputTask.value;
   taskList.append(newTask);
   inputTask.value = "";
   emptyMsg.style.display = "none";
+  checkTask(newTask);
+  deleteTask(newTask);
+}
+
+function checkTask(newTask) {
+  const checkBox = document.createElement("input");
+  checkBox.type = "checkbox";
+  newTask.prepend(checkBox);
+  checkBox.onchange = () => {
+    newTask.classList.toggle("completed", checkBox.checked);
+  };
+}
+
+function deleteTask(newTask) {
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+  newTask.append(deleteBtn);
+  deleteBtn.onclick = () => {
+    newTask.remove();
+  };
 }
