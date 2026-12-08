@@ -22,7 +22,11 @@ function addTask() {
   }
   const newTask = document.createElement("li");
   newTask.className = "task";
-  newTask.textContent = inputTask.value;
+
+  const taskText = document.createElement("span");
+  taskText.className = "task-text";
+  taskText.textContent = inputTask.value;
+  
   taskList.append(newTask);
   inputTask.value = "";
   emptyMsg.style.display = "none";
