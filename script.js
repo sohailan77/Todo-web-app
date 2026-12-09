@@ -33,7 +33,16 @@ function addTask() {
     emptyMsg.style.display = "none";
     checkTask(newTask);
     deleteTask(newTask);
+    countTask();
   }
+}
+
+function countTask() {
+  const totalTask = taskList.querySelectorAll(".task");
+  const completedTask = taskList.querySelectorAll(".completed");
+
+  noOfTask.textContent = totalTask.length;
+  noOfComTask.textContent = completedTask.length;
 }
 
 function checkTask(newTask) {
@@ -41,7 +50,8 @@ function checkTask(newTask) {
   checkBox.type = "checkbox";
   newTask.prepend(checkBox);
   checkBox.onchange = () => {
-    newTask.classList.toggle("completed", checkBox.checked);
+    newTask.classList.toggle("completed");
+    countTask();
   };
 }
 
@@ -51,5 +61,6 @@ function deleteTask(newTask) {
   newTask.append(deleteBtn);
   deleteBtn.onclick = () => {
     newTask.remove();
+    countTask();
   };
 }
