@@ -30,7 +30,6 @@ function addTask() {
     newTask.append(taskText);
     taskList.append(newTask);
     inputTask.value = "";
-    emptyMsg.style.display = "none";
     checkTask(newTask);
     deleteTask(newTask);
     countTask();
@@ -43,6 +42,7 @@ function countTask() {
 
   noOfTask.textContent = totalTask.length;
   noOfComTask.textContent = completedTask.length;
+  emptyMsg.style.display = totalTask.length === 0? "block" : "none";
 }
 
 function checkTask(newTask) {
