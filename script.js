@@ -19,19 +19,21 @@ function addTask() {
   if (inputTask.value === "") {
     alert("😮Task cannot be empty");
     return;
-  }
-  const newTask = document.createElement("li");
-  newTask.className = "task";
+  } else {
+    const newTask = document.createElement("li");
+    newTask.className = "task";
 
-  const taskText = document.createElement("span");
-  taskText.className = "task-text";
-  taskText.textContent = inputTask.value;
-  
-  taskList.append(newTask);
-  inputTask.value = "";
-  emptyMsg.style.display = "none";
-  checkTask(newTask);
-  deleteTask(newTask);
+    const taskText = document.createElement("span");
+    taskText.className = "task-text";
+    taskText.textContent = inputTask.value;
+
+    newTask.append(taskText);
+    taskList.append(newTask);
+    inputTask.value = "";
+    emptyMsg.style.display = "none";
+    checkTask(newTask);
+    deleteTask(newTask);
+  }
 }
 
 function checkTask(newTask) {
