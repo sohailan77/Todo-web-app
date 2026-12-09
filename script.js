@@ -4,6 +4,7 @@ const taskList = document.querySelector(".tasks-container ul");
 const noOfTask = document.querySelector(".total-tasks strong");
 const noOfComTask = document.querySelector(".completed-tasks strong");
 const emptyMsg = document.querySelector(".empty-state");
+const clearCompletedBtn = document.querySelector("#clear-btn");
 
 addBtn.addEventListener("click", () => {
   addTask();
@@ -42,7 +43,7 @@ function countTask() {
 
   noOfTask.textContent = totalTask.length;
   noOfComTask.textContent = completedTask.length;
-  emptyMsg.style.display = totalTask.length === 0? "block" : "none";
+  emptyMsg.style.display = totalTask.length === 0 ? "block" : "none";
 }
 
 function checkTask(newTask) {
@@ -64,3 +65,12 @@ function deleteTask(newTask) {
     countTask();
   };
 }
+
+clearCompletedBtn.addEventListener("click", () => {
+  const completedTask = taskList.querySelectorAll(".completed");
+
+  completedTask.forEach((ComTask) => {
+    ComTask.remove();
+  });
+  countTask();
+});
