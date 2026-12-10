@@ -3,11 +3,12 @@ const addBtn = document.querySelector("#add-btn");
 const taskList = document.querySelector(".tasks-container ul");
 const noOfTask = document.querySelector(".total-tasks strong");
 const noOfComTask = document.querySelector(".completed-tasks strong");
-const emptyMsg = document.querySelector(".empty-state");
+const emptyMsgCont = document.querySelector(".empty-state");
 const clearCompletedBtn = document.querySelector("#clear-btn");
 const addFilter = document.querySelector(".add-filter");
 const pendingFilter = document.querySelector(".pending-filter");
 const completedFilter = document.querySelector(".completed-filter");
+const emptyMsg = document.querySelector("#emptyMessage");
 
 addBtn.addEventListener("click", () => {
   addTask();
@@ -38,6 +39,7 @@ function addTask() {
     checkTask(newTask);
     deleteTask(newTask);
     countTask();
+    applyFilter();
   }
 }
 
@@ -47,7 +49,7 @@ function countTask() {
 
   noOfTask.textContent = totalTask.length;
   noOfComTask.textContent = completedTask.length;
-  emptyMsg.style.display = totalTask.length === 0 ? "block" : "none";
+  // emptyMsgCont.style.display = totalTask.length === 0 ? "block" : "none";
 }
 
 function checkTask(newTask) {
@@ -58,6 +60,7 @@ function checkTask(newTask) {
     newTask.classList.toggle("completed");
     newTask.classList.toggle("pending");
     countTask();
+    applyFilter();
   };
 }
 
@@ -68,6 +71,7 @@ function deleteTask(newTask) {
   deleteBtn.onclick = () => {
     newTask.remove();
     countTask();
+    applyFilter();
   };
 }
 
@@ -78,21 +82,43 @@ clearCompletedBtn.addEventListener("click", () => {
     ComTask.remove();
   });
   countTask();
+  applyFilter();
 });
 
 let currentFilter = "all";
 
 function applyFilter() {
   const tasks = taskList.querySelectorAll(".task");
+  let visibleCount = 0;
+
   tasks.forEach((task) => {
     if (currentFilter === "all") {
       task.style.display = "";
+      visibleCount++;
     } else if (currentFilter === "pending") {
-      task.style.display = task.classList.contains("pending") ? "" : "none";
+      const show = task.classList.contains("pending");
+      task.style.display = show ? "" : "none";
+      if (show) visibleCount++;
     } else if (currentFilter === "completed") {
-      task.style.display = task.classList.contains("completed") ? "" : "none";
+      const show = task.classList.contains("completed");
+      task.style.display = show ? "" : "none";
+      if (show) visibleCount++;
     }
   });
+
+  if (visibleCount === 0) {
+    emptyMsgCont.style.display = "";
+
+    if (tasks.length === 0) {
+      emptyMsg.textContent = "No tasks yet. Add your first task!";
+    } else if (currentFilter === "pending") {
+      emptyMsg.textContent = "No pending tasks left!";
+    } else if (currentFilter === "completed") {
+      emptyMsg.textContent = "No completed tasks yet.";
+    }
+  } else {
+    emptyMsgCont.style.display = "none";
+  }
 }
 
 addFilter.onclick = () => {
@@ -107,3 +133,4 @@ completedFilter.onclick = () => {
   currentFilter = "completed";
   applyFilter();
 };
+
