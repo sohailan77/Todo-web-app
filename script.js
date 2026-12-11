@@ -10,9 +10,11 @@ const pendingFilter = document.querySelector(".pending-filter");
 const completedFilter = document.querySelector(".completed-filter");
 const emptyMsg = document.querySelector("#emptyMessage");
 
+
 const STORAGE_KEY = "todo_tasks_v1";
 let currentFilter = "all";
 
+// Add task on button click or Enter key
 addBtn.addEventListener("click", () => {
   addTask();
 });
@@ -23,6 +25,7 @@ inputTask.addEventListener("keydown", (event) => {
   }
 });
 
+// Validate input and create a new pending task
 function addTask() {
   if (inputTask.value === "") {
     alert("😮Task cannot be empty");
@@ -38,6 +41,7 @@ function addTask() {
   }
 }
 
+// Build a task list item with text, checkbox, and delete button
 function createTaskElement(text, isCompleted = false) {
   const newTask = document.createElement("li");
   const taskText = document.createElement("span");
@@ -53,6 +57,7 @@ function createTaskElement(text, isCompleted = false) {
   return newTask;
 }
 
+// Toggle task between pending and completed when checkbox changes
 function checkTask(newTask, isCompleted = false) {
   const checkBox = document.createElement("input");
   checkBox.type = "checkbox";
@@ -68,6 +73,7 @@ function checkTask(newTask, isCompleted = false) {
   };
 }
 
+// Remove a single task when Delete is clicked
 function deleteTask(newTask) {
   const deleteBtn = document.createElement("button");
   deleteBtn.textContent = "Delete";
@@ -80,6 +86,7 @@ function deleteTask(newTask) {
   };
 }
 
+// Remove all completed tasks at once
 clearCompletedBtn.addEventListener("click", () => {
   const completedTask = taskList.querySelectorAll(".completed");
 
@@ -91,6 +98,7 @@ clearCompletedBtn.addEventListener("click", () => {
   saveTasksToStorage()
 });
 
+// Update total and completed task counters
 function countTask() {
   const totalTask = taskList.querySelectorAll(".task");
   const completedTask = taskList.querySelectorAll(".completed");
@@ -99,6 +107,7 @@ function countTask() {
   noOfComTask.textContent = completedTask.length;
 }
 
+// Show/hide tasks by active filter and update empty state message
 function applyFilter() {
   const tasks = taskList.querySelectorAll(".task");
   let visibleCount = 0;
@@ -133,6 +142,7 @@ function applyFilter() {
   }
 }
 
+// Switch active filter tab
 addFilter.onclick = () => {
   currentFilter = "all";
   applyFilter();
@@ -146,6 +156,7 @@ completedFilter.onclick = () => {
   applyFilter();
 };
 
+// Save current tasks to localStorage
 function saveTasksToStorage() {
   const tasks = [];
 
@@ -158,6 +169,7 @@ function saveTasksToStorage() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
 
+// Restore saved tasks from localStorage on page load
 function loadTasksFromStorage() {
   const savedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
@@ -170,4 +182,5 @@ function loadTasksFromStorage() {
   applyFilter();
 }
 
+// Initial load when the page opens
 loadTasksFromStorage();
