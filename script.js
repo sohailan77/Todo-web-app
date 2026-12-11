@@ -10,6 +10,9 @@ const pendingFilter = document.querySelector(".pending-filter");
 const completedFilter = document.querySelector(".completed-filter");
 const emptyMsg = document.querySelector("#emptyMessage");
 
+const STORAGE_KEY = "todo_tasks_v1";
+let currentFilter = "all";
+
 addBtn.addEventListener("click", () => {
   addTask();
 });
@@ -25,42 +28,43 @@ function addTask() {
     alert("😮Task cannot be empty");
     return;
   } else {
-    const newTask = document.createElement("li");
-    const taskText = document.createElement("span");
-
-    newTask.classList.add("task", "pending");
-    taskText.classList.add("task-text");
-
-    taskText.textContent = inputTask.value;
-
-    newTask.append(taskText);
+    const newTask = createTaskElement(inputTask.value.trim(), false);
     taskList.append(newTask);
     inputTask.value = "";
-    checkTask(newTask);
-    deleteTask(newTask);
+
     countTask();
     applyFilter();
+    saveTasksToStorage();
   }
 }
 
-function countTask() {
-  const totalTask = taskList.querySelectorAll(".task");
-  const completedTask = taskList.querySelectorAll(".completed");
+function createTaskElement(text, isCompleted = false) {
+  const newTask = document.createElement("li");
+  const taskText = document.createElement("span");
 
-  noOfTask.textContent = totalTask.length;
-  noOfComTask.textContent = completedTask.length;
-  // emptyMsgCont.style.display = totalTask.length === 0 ? "block" : "none";
+  newTask.classList.add("task", isCompleted ? "completed" : "pending");
+  taskText.classList.add("task-text");
+  taskText.textContent = text;
+
+  newTask.append(taskText);
+  checkTask(newTask, isCompleted);
+  deleteTask(newTask);
+
+  return newTask;
 }
 
-function checkTask(newTask) {
+function checkTask(newTask, isCompleted = false) {
   const checkBox = document.createElement("input");
   checkBox.type = "checkbox";
+  checkBox.checked = isCompleted;
   newTask.prepend(checkBox);
+
   checkBox.onchange = () => {
     newTask.classList.toggle("completed");
     newTask.classList.toggle("pending");
     countTask();
     applyFilter();
+    saveTasksToStorage();
   };
 }
 
@@ -72,6 +76,7 @@ function deleteTask(newTask) {
     newTask.remove();
     countTask();
     applyFilter();
+    saveTasksToStorage()
   };
 }
 
@@ -83,9 +88,16 @@ clearCompletedBtn.addEventListener("click", () => {
   });
   countTask();
   applyFilter();
+  saveTasksToStorage()
 });
 
-let currentFilter = "all";
+function countTask() {
+  const totalTask = taskList.querySelectorAll(".task");
+  const completedTask = taskList.querySelectorAll(".completed");
+
+  noOfTask.textContent = totalTask.length;
+  noOfComTask.textContent = completedTask.length;
+}
 
 function applyFilter() {
   const tasks = taskList.querySelectorAll(".task");
@@ -134,3 +146,28 @@ completedFilter.onclick = () => {
   applyFilter();
 };
 
+function saveTasksToStorage() {
+  const tasks = [];
+
+  taskList.querySelectorAll(".task").forEach((task) => {
+    const text = task.querySelector(".task-text").textContent;
+    const completed = task.classList.contains("completed");
+    tasks.push({ text, completed });
+  });
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function loadTasksFromStorage() {
+  const savedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+  savedTasks.forEach((item) => {
+    const taskEl = createTaskElement(item.text, item.completed);
+    taskList.append(taskEl);
+  });
+
+  countTask();
+  applyFilter();
+}
+
+loadTasksFromStorage();
