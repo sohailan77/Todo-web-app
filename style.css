@@ -52,8 +52,8 @@ main {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-height: 0; /* Yeh zaroori hai flex child ko shrink karne ke liye */
-  overflow: hidden; /* Content ko main-container ke bahar jaane se rokega */
+  min-height: 0;
+  overflow: hidden;
 }
 
 .input-container {
@@ -132,6 +132,15 @@ main {
 
 .tasks-container ul li {
   margin-top: 0.8rem;
+  display: flex;
+  padding: 0.8rem 1rem;
+  background-color: rgba(0, 0, 0, 0.322);
+  border-radius: 0.6rem;
+}
+
+.tasks-container ul li span {
+  width: 100%;
+  margin-left: 0.5rem;
 }
 
 .tasks-container ul li:first-child {
