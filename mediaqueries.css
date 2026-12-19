@@ -1,0 +1,14 @@
+@media screen and (max-width: 800px) {
+  .main-container {
+    height: 80vh;
+    width: 55vmax;
+    max-width: none;
+    padding: 1.5rem 0.9rem;
+    margin-inline: 1rem;
+  }
+}
+@media screen and (max-width: 520px) {
+  .main-container {
+    height: 70vh;
+  }
+}
