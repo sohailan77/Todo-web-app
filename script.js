@@ -9,7 +9,7 @@ const addFilter = document.querySelector(".add-filter");
 const pendingFilter = document.querySelector(".pending-filter");
 const completedFilter = document.querySelector(".completed-filter");
 const emptyMsg = document.querySelector("#emptyMessage");
-
+const emptyIcon = document.querySelector("#emptyIcon");
 
 const STORAGE_KEY = "todo_tasks_v1";
 let currentFilter = "all";
@@ -82,7 +82,7 @@ function deleteTask(newTask) {
     newTask.remove();
     countTask();
     applyFilter();
-    saveTasksToStorage()
+    saveTasksToStorage();
   };
 }
 
@@ -95,7 +95,7 @@ clearCompletedBtn.addEventListener("click", () => {
   });
   countTask();
   applyFilter();
-  saveTasksToStorage()
+  saveTasksToStorage();
 });
 
 // Update total and completed task counters
@@ -129,12 +129,14 @@ function applyFilter() {
 
   if (visibleCount === 0) {
     emptyMsgCont.style.display = "";
-
     if (tasks.length === 0) {
+      emptyIcon.className = "fa-solid fa-wand-magic-sparkles";
       emptyMsg.textContent = "No tasks yet. Add your first task!";
     } else if (currentFilter === "pending") {
+      emptyIcon.className = "fa-regular fa-circle-check";
       emptyMsg.textContent = "No pending tasks left!";
     } else if (currentFilter === "completed") {
+      emptyIcon.className = "fa-regular fa-clipboard";
       emptyMsg.textContent = "No completed tasks yet.";
     }
   } else {
