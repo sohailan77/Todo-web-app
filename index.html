@@ -35,7 +35,10 @@
                     <input id="input" type="text" placeholder="Add a new task...">
                 </div>
                 <div class="add-btn">
-                    <button id="add-btn">Add</button>
+                    <button id="add-btn">
+                        <i class="fa-solid fa-plus"></i> 
+                        Add
+                    </button>
                 </div>
             </div>
 
@@ -58,19 +61,21 @@
 
                 </ul>
                 <div class="empty-state" id="emptyState">
+                    <i  id="emptyIcon"></i>
                     <p id="emptyMessage">No tasks yet. Add your first task!</p>
                 </div>
             </div>
 
             <!-- Clear Completed Tasks Button -->
             <button type="button" id="clear-btn">
+                <i class="fa-solid fa-trash-can"></i>
                 Clear Completed Tasks
             </button>
         </main>
 
         <!-- Footer Section -->
         <footer>
-            <p class="end-msg">Crafted with ❤️ for daily productivity</p>
+            <p class="end-msg">Crafted with <i class="fa-solid fa-heart"></i> for daily productivity</p>
         </footer>
     </div>
 

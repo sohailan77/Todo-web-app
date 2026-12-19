@@ -76,7 +76,7 @@ function checkTask(newTask, isCompleted = false) {
 // Remove a single task when Delete is clicked
 function deleteTask(newTask) {
   const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "Delete";
+  deleteBtn.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
   newTask.append(deleteBtn);
   deleteBtn.onclick = () => {
     newTask.remove();

@@ -80,7 +80,10 @@ main {
 }
 
 .add-btn button {
-  padding: 0.8rem 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.8rem 0.9rem;
   border: none;
   border-radius: 0.6rem;
 }
@@ -146,9 +149,16 @@ main {
 .tasks-container ul li:first-child {
   margin-top: 0;
 }
+
+.tasks-container ul li button {
+  border: none;
+  background: none;
+}
+
 .empty-state {
   height: 80%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 }
@@ -161,6 +171,9 @@ main {
   border-radius: 0.6rem;
 }
 
+#clear-btn i {
+  margin-right: 0.4rem;
+}
 .end-msg {
   text-align: center;
 }
