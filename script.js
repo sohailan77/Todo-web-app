@@ -25,20 +25,32 @@ inputTask.addEventListener("keydown", (event) => {
   }
 });
 
-// Validate input and create a new pending task
 function addTask() {
-  if (inputTask.value === "") {
-    alert("😮Task cannot be empty");
-    return;
-  } else {
-    const newTask = createTaskElement(inputTask.value.trim(), false);
-    taskList.append(newTask);
-    inputTask.value = "";
+  if (inputTask.value.trim() === "") {
+    inputTask.classList.remove("input-error");
 
-    countTask();
-    applyFilter();
-    saveTasksToStorage();
+     void inputTask.offsetWidth;
+
+    inputTask.classList.add("input-error");
+
+    inputTask.addEventListener(
+      "input",
+      () => {
+        inputTask.classList.remove("input-error");
+      },
+      { once: true },
+    );
+
+    return;
   }
+
+  const newTask = createTaskElement(inputTask.value.trim(), false);
+  taskList.append(newTask);
+  inputTask.value = "";
+
+  countTask();
+  applyFilter();
+  saveTasksToStorage();
 }
 
 // Build a task list item with text, checkbox, and delete button
@@ -186,5 +198,3 @@ function loadTasksFromStorage() {
 
 // Initial load when the page opens
 loadTasksFromStorage();
-
-

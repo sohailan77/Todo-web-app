@@ -7,13 +7,32 @@
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 
+:root {
+  --bg-gradient: linear-gradient(120deg, #0b1d5e 0%, #2b1669 52%, #4e0c61 100%);
+  --glass-card-bg: rgba(255, 255, 255, 0.14);
+  --glass-card-border: rgba(255, 255, 255, 0.28);
+  --glass-item-bg: rgba(15, 23, 42, 0.42);
+  --glass-item-border: rgba(255, 255, 255, 0.14);
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --success-gradient: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.75);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --danger-color: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.16);
+  --font-main:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 body {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(120deg, #0b1d5e 0%, #2b1669 52%, #4e0c61 100%);
+  background: var(--bg-gradient);
+  color: var(--text-primary);
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 .main-container {
@@ -25,8 +44,8 @@ body {
   padding: 1.5rem 2rem 1.5rem;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--glass-card-border);
+  background: var(--glass-card-bg);
   border-radius: 22px;
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.38),
@@ -40,20 +59,28 @@ header {
   align-items: center;
 }
 
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+header p {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
 .msg {
   line-height: 2rem;
 }
-main {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
+
 main {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
 }
 
 .input-container {
@@ -74,9 +101,46 @@ main {
 .input-box input {
   width: 100%;
   padding: 0.8rem 1rem;
-  border: none;
-  outline: none;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 0.6rem;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.input-box input::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+  font-weight: 400;
+}
+
+.input-box input:focus {
+  border-color: #818cf8;
+  background: rgba(15, 23, 42, 0.65);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.28);
+}
+
+@keyframes shakeInput {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.input-error {
+  animation: shakeInput 0.35s ease;
+  border-color: var(--danger-color) !important;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25) !important;
 }
 
 .add-btn button {
@@ -86,6 +150,24 @@ main {
   padding: 0.8rem 0.9rem;
   border: none;
   border-radius: 0.6rem;
+  background: var(--primary-gradient);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.38);
+  transition: all 0.22s ease;
+}
+
+.add-btn button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(99, 102, 241, 0.52);
+  filter: brightness(1.06);
+}
+
+.add-btn button:active {
+  transform: translateY(0);
 }
 
 .tasks-controls .task-stats {
@@ -177,4 +259,3 @@ main {
 .end-msg {
   text-align: center;
 }
-
