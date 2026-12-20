@@ -242,11 +242,41 @@ main {
 }
 
 .tasks-container ul li {
+  list-style: none;
   margin-top: 0.8rem;
   display: flex;
   padding: 0.8rem 1rem;
   background-color: rgba(0, 0, 0, 0.322);
   border-radius: 0.6rem;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--glass-item-bg);
+  border: 1px solid var(--glass-item-border);
+  transition: all 0.22s ease;
+  animation: fadeSlideIn 0.25s ease forwards;
+}
+
+.task:hover {
+  background: rgba(15, 23, 42, 0.56);
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
 }
 
 .tasks-container ul li span {
@@ -261,6 +291,41 @@ main {
 .tasks-container ul li button {
   border: none;
   background: none;
+}
+
+.tasks-container li input{
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 7px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tasks-container li input:not(:checked):hover {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.tasks-container li.completed input[type="checkbox"] {
+  background: var(--success-gradient);
+  border-color: #34d399;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.tasks-container li.completed input::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .empty-state {
