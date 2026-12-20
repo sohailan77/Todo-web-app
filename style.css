@@ -390,10 +390,15 @@ main {
   transition: all 0.22s ease;
 }
 
-#clear-btn:hover {
+#clear-btn:hover:not(:disabled) {
   background: var(--danger-bg);
   border-color: rgba(248, 113, 113, 0.45);
   color: #fecaca;
+}
+
+#clear-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 #clear-btn i {

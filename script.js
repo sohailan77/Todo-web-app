@@ -129,6 +129,8 @@ function countTask() {
 
   noOfTask.textContent = totalTask.length;
   noOfComTask.textContent = completedTask.length;
+
+  clearCompletedBtn.disabled = completedTask.length === 0;
 }
 
 // Show/hide tasks by active filter and update empty state message
