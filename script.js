@@ -8,6 +8,7 @@ const clearCompletedBtn = document.querySelector("#clear-btn");
 const addFilter = document.querySelector(".add-filter");
 const pendingFilter = document.querySelector(".pending-filter");
 const completedFilter = document.querySelector(".completed-filter");
+const filterBtns = document.querySelectorAll(".filter-btn"); 
 const emptyMsg = document.querySelector("#emptyMessage");
 const emptyIcon = document.querySelector("#emptyIcon");
 
@@ -159,16 +160,25 @@ function applyFilter() {
 // Switch active filter tab
 addFilter.onclick = () => {
   currentFilter = "all";
+  setActiveTab(addFilter);
   applyFilter();
 };
 pendingFilter.onclick = () => {
   currentFilter = "pending";
+  setActiveTab(pendingFilter);
   applyFilter();
 };
 completedFilter.onclick = () => {
   currentFilter = "completed";
+  setActiveTab(completedFilter);
   applyFilter();
 };
+
+// Remove active class from all tabs and add it to the clicked tab
+function setActiveTab(clickedBtn) {
+  filterBtns.forEach((btn) => btn.classList.remove("active"));
+  clickedBtn.classList.add("active");
+}
 
 // Save current tasks to localStorage
 function saveTasksToStorage() {
