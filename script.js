@@ -8,7 +8,7 @@ const clearCompletedBtn = document.querySelector("#clear-btn");
 const addFilter = document.querySelector(".add-filter");
 const pendingFilter = document.querySelector(".pending-filter");
 const completedFilter = document.querySelector(".completed-filter");
-const filterBtns = document.querySelectorAll(".filter-btn"); 
+const filterBtns = document.querySelectorAll(".filter-btn");
 const emptyMsg = document.querySelector("#emptyMessage");
 const emptyIcon = document.querySelector("#emptyIcon");
 
@@ -30,7 +30,7 @@ function addTask() {
   if (inputTask.value.trim() === "") {
     inputTask.classList.remove("input-error");
 
-     void inputTask.offsetWidth;
+    void inputTask.offsetWidth;
 
     inputTask.classList.add("input-error");
 
@@ -51,6 +51,7 @@ function addTask() {
 
   countTask();
   applyFilter();
+  animateTasks();
   saveTasksToStorage();
 }
 
@@ -82,6 +83,7 @@ function checkTask(newTask, isCompleted = false) {
     newTask.classList.toggle("pending");
     countTask();
     applyFilter();
+    animateTasks();
     saveTasksToStorage();
   };
 }
@@ -95,8 +97,17 @@ function deleteTask(newTask) {
     newTask.remove();
     countTask();
     applyFilter();
+    animateTasks();
     saveTasksToStorage();
   };
+}
+
+function animateTasks() {
+  taskList.querySelectorAll(".task").forEach((task) => {
+    task.classList.remove("task");
+    void task.offsetWidth;
+    task.classList.add("task");
+  });
 }
 
 // Remove all completed tasks at once
