@@ -241,9 +241,13 @@ main {
   background: rgba(255, 255, 255, 0.4);
 }
 
+.tasks-container ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
 .tasks-container ul li {
   list-style: none;
-  margin-top: 0.8rem;
   display: flex;
   justify-content: center;
   padding: 0.8rem 1rem;
@@ -283,10 +287,6 @@ main {
 .tasks-container ul li span {
   width: 100%;
   margin-left: 0.5rem;
-}
-
-.tasks-container ul li:first-child {
-  margin-top: 0;
 }
 
 .tasks-container ul li button {
