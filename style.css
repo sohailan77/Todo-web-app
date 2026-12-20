@@ -38,9 +38,9 @@ body {
 .main-container {
   display: flex;
   flex-direction: column;
-  height: 80vh;
+  height: 95vh;
   width: 65vmin;
-  max-width: 37rem;
+  max-width: 40rem;
   padding: 1.5rem 2rem 1.5rem;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
