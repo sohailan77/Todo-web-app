@@ -2,7 +2,15 @@
 
 A responsive To-Do Web App built with HTML5, CSS3, and vanilla JavaScript. Designed with a modern glassmorphism UI, it helps you organize daily tasks with automatic `localStorage` saving, live task counters, and quick filtering.
 
-<img src="./screenshot.png" alt="Todo-web-app Screenshot" width="400px" />
+## 📱 Preview
+
+<table>
+    <tr>
+    <td align="center" style="border: none;"><img src="pimg1.png" alt="img1" width="290" /></td>
+    <td align="center" style="border: none;"><img src="pimg2.png" alt="img2" width="290" /></td>
+    <td align="center" style="border: none;"><img src="pimg3.png" alt="img3" width="290" /></td>
+  </tr>
+</table>
 
 ## ✨ Features
 
