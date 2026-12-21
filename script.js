@@ -26,6 +26,7 @@ inputTask.addEventListener("keydown", (event) => {
   }
 });
 
+// Validate input and add a new task to the list
 function addTask() {
   if (inputTask.value.trim() === "") {
     inputTask.classList.remove("input-error");
@@ -102,6 +103,7 @@ function deleteTask(newTask) {
   };
 }
 
+// Replay task animation on add, delete, check/uncheck, or filter changes
 function animateTasks() {
   taskList.querySelectorAll(".task").forEach((task) => {
     task.classList.remove("task");

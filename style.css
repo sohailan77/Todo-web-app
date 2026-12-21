@@ -7,6 +7,7 @@
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 
+/* Theme variables */
 :root {
   --bg-gradient: linear-gradient(120deg, #0b1d5e 0%, #2b1669 52%, #4e0c61 100%);
   --glass-card-bg: rgba(255, 255, 255, 0.14);
@@ -24,6 +25,7 @@
     "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/* Page layout */
 body {
   height: 100vh;
   display: flex;
@@ -35,6 +37,7 @@ body {
   overflow-x: hidden;
 }
 
+/* Main container */
 .main-container {
   display: flex;
   flex-direction: column;
@@ -53,6 +56,7 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
+/* Header section */
 header {
   display: flex;
   flex-direction: column;
@@ -77,6 +81,7 @@ header p {
   line-height: 2rem;
 }
 
+/* Main content wrapper */
 main {
   display: flex;
   flex-direction: column;
@@ -84,6 +89,7 @@ main {
   min-height: 0;
 }
 
+/* Input container section */
 .input-container {
   display: flex;
   justify-content: center;
@@ -123,6 +129,7 @@ main {
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.28);
 }
 
+/* Empty input shake animation */
 @keyframes shakeInput {
   0%,
   100% {
@@ -138,12 +145,14 @@ main {
   }
 }
 
+/* shake animation class */
 .input-error {
   animation: shakeInput 0.35s ease;
   border-color: var(--danger-color) !important;
   box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25) !important;
 }
 
+/* Add button */
 .add-btn button {
   display: flex;
   align-items: center;
@@ -161,6 +170,7 @@ main {
   transition: all 0.22s ease;
 }
 
+/* Add button hover */
 .add-btn button:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 24px rgba(99, 102, 241, 0.52);
@@ -171,6 +181,7 @@ main {
   transform: translateY(0);
 }
 
+/* Tasks controls section */
 .tasks-controls .task-stats {
   display: flex;
   justify-content: space-between;
@@ -185,6 +196,7 @@ main {
   font-weight: 600;
 }
 
+/* Filter tabs */
 .filter-tabs {
   display: flex;
   margin-top: 0.8rem;
@@ -204,6 +216,7 @@ main {
   transition: all 0.22s ease;
 }
 
+/* Filter tab hover */
 .filter-btn:hover:not(.active) {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
@@ -216,6 +229,7 @@ main {
   box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
 }
 
+/* Tasks container section */
 .tasks-container {
   height: 100%;
   margin: 1.2rem 0;
@@ -238,6 +252,7 @@ main {
   min-height: 140px;
 }
 
+/* Scrollbar thumb hover */
 .tasks-container::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.4);
 }
@@ -256,6 +271,7 @@ main {
   border-radius: 0.6rem;
 }
 
+/* Task entrance animation */
 @keyframes fadeSlideIn {
   from {
     opacity: 0;
@@ -279,6 +295,7 @@ main {
   animation: fadeSlideIn 0.25s ease forwards;
 }
 
+/* Task item hover */
 .task:hover {
   background: rgba(15, 23, 42, 0.56);
   border-color: rgba(255, 255, 255, 0.24);
@@ -288,6 +305,10 @@ main {
 .tasks-container ul li span {
   width: 100%;
   margin-left: 0.5rem;
+}
+
+.tasks-container ul li:first-child {
+  margin-top: 0;
 }
 
 .tasks-container ul li button {
@@ -311,6 +332,7 @@ main {
   transition: all 0.2s ease;
 }
 
+/* Unchecked checkbox hover */
 .tasks-container li input:not(:checked):hover {
   border-color: #818cf8;
   background: rgba(99, 102, 241, 0.18);
@@ -346,12 +368,14 @@ main {
   transition: all 0.2s ease;
 }
 
+/* Task delete button hover */
 .task button:hover {
   background: var(--danger-bg);
   color: var(--danger-color);
   transform: scale(1.06);
 }
 
+/* Empty state section */
 .empty-state {
   height: 100%;
   display: flex;
@@ -373,6 +397,7 @@ main {
   font-weight: 500;
 }
 
+/* Clear completed button */
 #clear-btn {
   width: 100%;
   padding: 0.8rem 1rem;
@@ -391,6 +416,7 @@ main {
   transition: all 0.22s ease;
 }
 
+/* Clear button hover */
 #clear-btn:hover:not(:disabled) {
   background: var(--danger-bg);
   border-color: rgba(248, 113, 113, 0.45);
@@ -406,6 +432,7 @@ main {
   margin-right: 0.4rem;
 }
 
+/* Footer message */
 .end-msg {
   margin-top: 18px;
   text-align: center;
