@@ -38,7 +38,8 @@ body {
 .main-container {
   display: flex;
   flex-direction: column;
-  height: 95vh;
+  height: 95vmin;
+  max-height: 60rem;
   width: 65vmin;
   max-width: 40rem;
   padding: 1.5rem 2rem 1.5rem;
