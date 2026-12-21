@@ -192,8 +192,8 @@ main {
 }
 
 .filter-tabs button {
-  width: 8.2rem;
-  padding: 0.7rem 0;
+  width: 32%;
+  padding: 0.8rem 0;
   border-radius: 0.6rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(15, 23, 42, 0.34);

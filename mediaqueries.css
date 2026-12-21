@@ -10,5 +10,105 @@
   .main-container {
     height: 95vh;
     max-height: none;
+    width: 95vmin;
+    max-width: 40rem;
+    padding: 1.2rem 0.8rem 1.2rem;
+    border-radius: 1rem;
+  }
+  header h1 {
+    font-size: min(1.8rem, 7vw);
+  }
+  header p {
+    font-size: min(0.9rem, 3.5vw);
+  }
+  .msg {
+    line-height: min(2rem, 8vw);
+  }
+
+  .input-box {
+    padding-right: min(0.6rem, 3vw);
+  }
+  .input-box input {
+    padding: 0.8rem 0.8rem;
+    border-radius: min(0.6rem, 3vw);
+    font-size: min(1rem, 4vw);
+  }
+  .add-btn button {
+    gap: 0.4rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 0.6rem;
+    font-size: min(1rem, 4vw);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.38);
+  }
+  .add-btn button:hover {
+    transform: translateY(-1.8px);
+    box-shadow: 0 10px 21px rgba(99, 102, 241, 0.52);
+  }
+
+  .tasks-controls .task-stats {
+    font-size: min(0.9rem, 3.8vw);
+  }
+
+  .filter-tabs button {
+    padding: 0.7rem 0.4rem;
+    font-size: min(1rem, 3vw);
+  }
+
+  .tasks-container ul {
+    gap: 0.7rem;
+  }
+  .tasks-container ul li {
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.5rem;
+  }
+
+  .task {
+    gap: 0.7rem;
+  }
+  .tasks-container ul li span {
+    margin-left: 0.4rem;
+    font-size: min(1rem, 4vw);
+  }
+
+  .tasks-container li input {
+    height: 1.4rem;
+    width: 1.4rem;
+    min-width: 1.4rem;
+    border-radius: 0.4rem;
+  }
+  .tasks-container li.completed input::after {
+    font-size: min(1rem, 4vw);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .task button {
+    height: 1.2rem;
+    width: 1.2rem;
+    min-width: 1.2rem;
+    border-radius: 0.4rem;
+    font-size: min(1rem, 4vw);
+  }
+
+  .empty-state {
+    gap: 0.4rem;
+  }
+  .empty-state i {
+    font-size: min(1.5rem, 5vw);
+    margin-bottom: 2px;
+  }
+
+  .empty-state p {
+    font-size: min(1rem, 4vw);
+  }
+  #clear-btn {
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.7rem;
+    border-radius: 0.4rem;
+    font-size: min(1rem, 4vw);
+    gap: 0.4rem;
+  }
+  .end-msg {
+    margin-top: 0.95rem;
+    font-size: min(0.8rem, 3.2vw);
   }
 }
